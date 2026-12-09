@@ -5,7 +5,7 @@
     "from": "2026-12-14",
     "to": "2026-12-18"
   },
-  "generatedAt": "2026-12-08T16:44:27.025Z",
+  "generatedAt": "2026-12-09T18:58:28.062Z",
   "canteens": {
     "main": {
       "name": "Mensa Ruhr-Universität Bochum",
@@ -3578,18 +3578,15 @@
               "title": "Tagessuppe",
               "meals": [
                 {
-                  "title": "Soja Schnetzel Topf (VG,a,a1,f,j,l,1,2)",
+                  "title": "Brokkoli- Linsen Topf (VG,j,l,1,2)",
                   "allergens": [
                     "VG",
-                    "a",
-                    "a1",
-                    "f",
                     "j",
                     "l",
                     "1",
                     "2"
                   ],
-                  "allergensRaw": "VG,a,a1,f,j,l,1,2",
+                  "allergensRaw": "VG,j,l,1,2",
                   "price": {
                     "raw": "1,20 € / 2,00 €",
                     "currency": "EUR",
@@ -3664,6 +3661,32 @@
               ]
             },
             {
+              "title": "Aktionsgericht",
+              "meals": [
+                {
+                  "title": "Masala-Kichererbsen-Curry  (VG,e) Erbsenreis (VG)",
+                  "allergens": [
+                    "VG",
+                    "e"
+                  ],
+                  "allergensRaw": "VG,e",
+                  "price": {
+                    "raw": "1,00 € / 1,20 €",
+                    "currency": "EUR",
+                    "values": [
+                      1,
+                      1.2
+                    ],
+                    "labels": [
+                      "students",
+                      "guests"
+                    ]
+                  },
+                  "highlight": false
+                }
+              ]
+            },
+            {
               "title": "Kuchen",
               "meals": [
                 {
@@ -3682,41 +3705,6 @@
                     "values": [
                       2.1,
                       2.7
-                    ],
-                    "labels": [
-                      "students",
-                      "guests"
-                    ]
-                  },
-                  "highlight": false
-                }
-              ]
-            },
-            {
-              "title": "Aktionsgericht",
-              "meals": [
-                {
-                  "title": "Soja Döner mit Country cubes (VG,a,a1,a3,f,i,j,k,1,2,9)",
-                  "allergens": [
-                    "VG",
-                    "a",
-                    "a1",
-                    "a3",
-                    "f",
-                    "i",
-                    "j",
-                    "k",
-                    "1",
-                    "2",
-                    "9"
-                  ],
-                  "allergensRaw": "VG,a,a1,a3,f,i,j,k,1,2,9",
-                  "price": {
-                    "raw": "6,00 € / 8,50 €",
-                    "currency": "EUR",
-                    "values": [
-                      6,
-                      8.5
                     ],
                     "labels": [
                       "students",
@@ -3823,18 +3811,15 @@
               "title": "Tagessuppe",
               "meals": [
                 {
-                  "title": "Soja Schnetzel Topf (VG,a,a1,f,j,l,1,2)",
+                  "title": "Brokkoli- Linsen Topf (VG,j,l,1,2)",
                   "allergens": [
                     "VG",
-                    "a",
-                    "a1",
-                    "f",
                     "j",
                     "l",
                     "1",
                     "2"
                   ],
-                  "allergensRaw": "VG,a,a1,f,j,l,1,2",
+                  "allergensRaw": "VG,j,l,1,2",
                   "price": {
                     "raw": "1,20 € / 2,00 €",
                     "currency": "EUR",
@@ -3976,18 +3961,15 @@
               "title": "Tagessuppe",
               "meals": [
                 {
-                  "title": "Soja Schnetzel Topf (VG,a,a1,f,j,l,1,2)",
+                  "title": "Brokkoli- Linsen Topf (VG,j,l,1,2)",
                   "allergens": [
                     "VG",
-                    "a",
-                    "a1",
-                    "f",
                     "j",
                     "l",
                     "1",
                     "2"
                   ],
-                  "allergensRaw": "VG,a,a1,f,j,l,1,2",
+                  "allergensRaw": "VG,j,l,1,2",
                   "price": {
                     "raw": "1,20 € / 2,00 €",
                     "currency": "EUR",
@@ -4105,18 +4087,15 @@
               "title": "Tagessuppe",
               "meals": [
                 {
-                  "title": "Soja Schnetzel Topf (VG,a,a1,f,j,l,1,2)",
+                  "title": "Brokkoli- Linsen Topf (VG,j,l,1,2)",
                   "allergens": [
                     "VG",
-                    "a",
-                    "a1",
-                    "f",
                     "j",
                     "l",
                     "1",
                     "2"
                   ],
-                  "allergensRaw": "VG,a,a1,f,j,l,1,2",
+                  "allergensRaw": "VG,j,l,1,2",
                   "price": {
                     "raw": "1,20 € / 2,00 €",
                     "currency": "EUR",
