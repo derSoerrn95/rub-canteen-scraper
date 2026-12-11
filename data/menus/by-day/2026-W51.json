@@ -5,7 +5,7 @@
     "from": "2026-12-14",
     "to": "2026-12-18"
   },
-  "generatedAt": "2026-12-10T20:54:22.072Z",
+  "generatedAt": "2026-12-11T21:58:27.886Z",
   "days": {
     "2026-12-14": {
       "label": "Mo, 14.12.",
@@ -871,40 +871,6 @@
           },
           "categories": [
             {
-              "title": "Tagessuppe",
-              "meals": [
-                {
-                  "title": "Curry- Chili Topf mit Soja (VG,a,a1,e,f,j,l,1,2,3)",
-                  "allergens": [
-                    "VG",
-                    "a",
-                    "a1",
-                    "e",
-                    "f",
-                    "j",
-                    "l",
-                    "1",
-                    "2",
-                    "3"
-                  ],
-                  "allergensRaw": "VG,a,a1,e,f,j,l,1,2,3",
-                  "price": {
-                    "raw": "1,20 € / 2,00 €",
-                    "currency": "EUR",
-                    "values": [
-                      1.2,
-                      2
-                    ],
-                    "labels": [
-                      "students",
-                      "guests"
-                    ]
-                  },
-                  "highlight": false
-                }
-              ]
-            },
-            {
               "title": "Buffet",
               "meals": [
                 {
@@ -935,22 +901,29 @@
               ]
             },
             {
-              "title": "Dessert 1",
+              "title": "Tagessuppe",
               "meals": [
                 {
-                  "title": "Versteckter Chia-Pudding",
+                  "title": "Sauer- Scharfer Gemüse Topf (VG,a,a1,f,j,k,l,1,2,9)",
                   "allergens": [
                     "VG",
-                    "h",
-                    "h1"
+                    "a",
+                    "a1",
+                    "f",
+                    "j",
+                    "k",
+                    "l",
+                    "1",
+                    "2",
+                    "9"
                   ],
-                  "allergensRaw": "VG,h,h1",
+                  "allergensRaw": "VG,a,a1,f,j,k,l,1,2,9",
                   "price": {
-                    "raw": "1,80 € / 2,40 €",
+                    "raw": "1,20 € / 2,00 €",
                     "currency": "EUR",
                     "values": [
-                      1.8,
-                      2.4
+                      1.2,
+                      2
                     ],
                     "labels": [
                       "students",
@@ -1006,6 +979,33 @@
                     "values": [
                       2.1,
                       2.7
+                    ],
+                    "labels": [
+                      "students",
+                      "guests"
+                    ]
+                  },
+                  "highlight": false
+                }
+              ]
+            },
+            {
+              "title": "Dessert 1",
+              "meals": [
+                {
+                  "title": "Versteckter Chia-Pudding",
+                  "allergens": [
+                    "VG",
+                    "h",
+                    "h1"
+                  ],
+                  "allergensRaw": "VG,h,h1",
+                  "price": {
+                    "raw": "1,80 € / 2,40 €",
+                    "currency": "EUR",
+                    "values": [
+                      1.8,
+                      2.4
                     ],
                     "labels": [
                       "students",
@@ -1899,23 +1899,92 @@
           },
           "categories": [
             {
-              "title": "Kuchen",
+              "title": "Buffet",
               "meals": [
                 {
-                  "title": "Lemoncake",
+                  "title": "Knusperkroketten \"Gärtnerin\" (VG,a,a1,i)\n Tikka Massala  (VG)\n Sauer-scharfer Chinakohl (VG,a,a1,f,k,l,2,5)\n Basmatireis (VG)",
                   "allergens": [
                     "VG",
                     "a",
                     "a1",
-                    "f"
+                    "f",
+                    "i",
+                    "k",
+                    "l",
+                    "2",
+                    "5"
                   ],
-                  "allergensRaw": "VG,a,a1,f",
+                  "allergensRaw": "VG,a,a1,f,i,k,l,2,5",
                   "price": {
-                    "raw": "2,10 € / 2,70 €",
+                    "raw": "0,90 € / 1,30 €",
                     "currency": "EUR",
                     "values": [
-                      2.1,
-                      2.7
+                      0.9,
+                      1.3
+                    ],
+                    "labels": [
+                      "students",
+                      "guests"
+                    ]
+                  },
+                  "highlight": false
+                }
+              ]
+            },
+            {
+              "title": "Aktionsgericht",
+              "meals": [
+                {
+                  "title": "Hot Dog mit Steak fries, Harissa Dip und Karottensalat (VG,a,a1,j,2,9)",
+                  "allergens": [
+                    "VG",
+                    "a",
+                    "a1",
+                    "j",
+                    "2",
+                    "9"
+                  ],
+                  "allergensRaw": "VG,a,a1,j,2,9",
+                  "price": {
+                    "raw": "5,50 € / 7,80 €",
+                    "currency": "EUR",
+                    "values": [
+                      5.5,
+                      7.8
+                    ],
+                    "labels": [
+                      "students",
+                      "guests"
+                    ]
+                  },
+                  "highlight": false
+                }
+              ]
+            },
+            {
+              "title": "Tagessuppe",
+              "meals": [
+                {
+                  "title": "Sauer- Scharfer Gemüse Topf (VG,a,a1,f,j,k,l,1,2,9)",
+                  "allergens": [
+                    "VG",
+                    "a",
+                    "a1",
+                    "f",
+                    "j",
+                    "k",
+                    "l",
+                    "1",
+                    "2",
+                    "9"
+                  ],
+                  "allergensRaw": "VG,a,a1,f,j,k,l,1,2,9",
+                  "price": {
+                    "raw": "1,20 € / 2,00 €",
+                    "currency": "EUR",
+                    "values": [
+                      1.2,
+                      2
                     ],
                     "labels": [
                       "students",
@@ -1953,92 +2022,23 @@
               ]
             },
             {
-              "title": "Buffet",
+              "title": "Kuchen",
               "meals": [
                 {
-                  "title": "Knusperkroketten \"Gärtnerin\" (VG,a,a1,i)\n Tikka Massala  (VG)\n Sauer-scharfer Chinakohl (VG,a,a1,f,k,l,2,5)\n Basmatireis (VG)",
+                  "title": "Lemoncake",
                   "allergens": [
                     "VG",
                     "a",
                     "a1",
-                    "f",
-                    "i",
-                    "k",
-                    "l",
-                    "2",
-                    "5"
+                    "f"
                   ],
-                  "allergensRaw": "VG,a,a1,f,i,k,l,2,5",
+                  "allergensRaw": "VG,a,a1,f",
                   "price": {
-                    "raw": "0,90 € / 1,30 €",
+                    "raw": "2,10 € / 2,70 €",
                     "currency": "EUR",
                     "values": [
-                      0.9,
-                      1.3
-                    ],
-                    "labels": [
-                      "students",
-                      "guests"
-                    ]
-                  },
-                  "highlight": false
-                }
-              ]
-            },
-            {
-              "title": "Tagessuppe",
-              "meals": [
-                {
-                  "title": "Curry- Chili Topf mit Soja (VG,a,a1,e,f,j,l,1,2,3)",
-                  "allergens": [
-                    "VG",
-                    "a",
-                    "a1",
-                    "e",
-                    "f",
-                    "j",
-                    "l",
-                    "1",
-                    "2",
-                    "3"
-                  ],
-                  "allergensRaw": "VG,a,a1,e,f,j,l,1,2,3",
-                  "price": {
-                    "raw": "1,20 € / 2,00 €",
-                    "currency": "EUR",
-                    "values": [
-                      1.2,
-                      2
-                    ],
-                    "labels": [
-                      "students",
-                      "guests"
-                    ]
-                  },
-                  "highlight": false
-                }
-              ]
-            },
-            {
-              "title": "Aktionsgericht",
-              "meals": [
-                {
-                  "title": "Hot Dog mit Steak fries, Harissa Dip und Karottensalat (VG,a,a1,j,2,9)",
-                  "allergens": [
-                    "VG",
-                    "a",
-                    "a1",
-                    "j",
-                    "2",
-                    "9"
-                  ],
-                  "allergensRaw": "VG,a,a1,j,2,9",
-                  "price": {
-                    "raw": "5,50 € / 7,80 €",
-                    "currency": "EUR",
-                    "values": [
-                      5.5,
-                      7.8
+                      2.1,
+                      2.7
                     ],
                     "labels": [
                       "students",
@@ -2929,27 +2929,25 @@
           },
           "categories": [
             {
-              "title": "Buffet",
+              "title": "Kuchen",
               "meals": [
                 {
-                  "title": "geschmorter Kürbis (VG)\n Ungarischer Schnetzeltopf  (VG,a,a1,f,2)\n Gefüllte Ofensüßkartoffel mit Kichererbsen und Spinat (VG,3)\n Rote- Bete-  Pesto- Nudeln (VG,a,a1,h,h3)",
+                  "title": "Mandel-Rosinenkuchen",
                   "allergens": [
                     "VG",
                     "a",
                     "a1",
                     "f",
                     "h",
-                    "h3",
-                    "2",
-                    "3"
+                    "h1"
                   ],
-                  "allergensRaw": "VG,a,a1,f,h,h3,2,3",
+                  "allergensRaw": "VG,a,a1,f,h,h1",
                   "price": {
-                    "raw": "0,90 € / 1,30 €",
+                    "raw": "2,10 € / 2,70 €",
                     "currency": "EUR",
                     "values": [
-                      0.9,
-                      1.3
+                      2.1,
+                      2.7
                     ],
                     "labels": [
                       "students",
@@ -2989,21 +2987,27 @@
               ]
             },
             {
-              "title": "Dessert 1",
+              "title": "Buffet",
               "meals": [
                 {
-                  "title": "Herrencreme",
+                  "title": "geschmorter Kürbis (VG)\n Ungarischer Schnetzeltopf  (VG,a,a1,f,2)\n Gefüllte Ofensüßkartoffel mit Kichererbsen und Spinat (VG,3)\n Rote- Bete-  Pesto- Nudeln (VG,a,a1,h,h3)",
                   "allergens": [
                     "VG",
-                    "f"
+                    "a",
+                    "a1",
+                    "f",
+                    "h",
+                    "h3",
+                    "2",
+                    "3"
                   ],
-                  "allergensRaw": "VG,f",
+                  "allergensRaw": "VG,a,a1,f,h,h3,2,3",
                   "price": {
-                    "raw": "1,80 € / 2,40 €",
+                    "raw": "0,90 € / 1,30 €",
                     "currency": "EUR",
                     "values": [
-                      1.8,
-                      2.4
+                      0.9,
+                      1.3
                     ],
                     "labels": [
                       "students",
@@ -3018,20 +3022,20 @@
               "title": "Tagessuppe",
               "meals": [
                 {
-                  "title": "Curry- Chili Topf mit Soja (VG,a,a1,e,f,j,l,1,2,3)",
+                  "title": "Sauer- Scharfer Gemüse Topf (VG,a,a1,f,j,k,l,1,2,9)",
                   "allergens": [
                     "VG",
                     "a",
                     "a1",
-                    "e",
                     "f",
                     "j",
+                    "k",
                     "l",
                     "1",
                     "2",
-                    "3"
+                    "9"
                   ],
-                  "allergensRaw": "VG,a,a1,e,f,j,l,1,2,3",
+                  "allergensRaw": "VG,a,a1,f,j,k,l,1,2,9",
                   "price": {
                     "raw": "1,20 € / 2,00 €",
                     "currency": "EUR",
@@ -3049,25 +3053,21 @@
               ]
             },
             {
-              "title": "Kuchen",
+              "title": "Dessert 1",
               "meals": [
                 {
-                  "title": "Mandel-Rosinenkuchen",
+                  "title": "Herrencreme",
                   "allergens": [
                     "VG",
-                    "a",
-                    "a1",
-                    "f",
-                    "h",
-                    "h1"
+                    "f"
                   ],
-                  "allergensRaw": "VG,a,a1,f,h,h1",
+                  "allergensRaw": "VG,f",
                   "price": {
-                    "raw": "2,10 € / 2,70 €",
+                    "raw": "1,80 € / 2,40 €",
                     "currency": "EUR",
                     "values": [
-                      2.1,
-                      2.7
+                      1.8,
+                      2.4
                     ],
                     "labels": [
                       "students",
@@ -3956,70 +3956,6 @@
               ]
             },
             {
-              "title": "Buffet",
-              "meals": [
-                {
-                  "title": "Gratinierter Kartoffel- Brokkoli- Auflauf (VG,a,a1,f,1)\n Veganes Züricher Geschnetzeltes (VG,a,a1,f,3)\n Blattspinat (VG)\n Kräuter Zartweizen (VG,a,a1)",
-                  "allergens": [
-                    "VG",
-                    "a",
-                    "a1",
-                    "f",
-                    "1",
-                    "3"
-                  ],
-                  "allergensRaw": "VG,a,a1,f,1,3",
-                  "price": {
-                    "raw": "0,90 € / 1,30 €",
-                    "currency": "EUR",
-                    "values": [
-                      0.9,
-                      1.3
-                    ],
-                    "labels": [
-                      "students",
-                      "guests"
-                    ]
-                  },
-                  "highlight": false
-                }
-              ]
-            },
-            {
-              "title": "Tagessuppe",
-              "meals": [
-                {
-                  "title": "Curry- Chili Topf mit Soja (VG,a,a1,e,f,j,l,1,2,3)",
-                  "allergens": [
-                    "VG",
-                    "a",
-                    "a1",
-                    "e",
-                    "f",
-                    "j",
-                    "l",
-                    "1",
-                    "2",
-                    "3"
-                  ],
-                  "allergensRaw": "VG,a,a1,e,f,j,l,1,2,3",
-                  "price": {
-                    "raw": "1,20 € / 2,00 €",
-                    "currency": "EUR",
-                    "values": [
-                      1.2,
-                      2
-                    ],
-                    "labels": [
-                      "students",
-                      "guests"
-                    ]
-                  },
-                  "highlight": false
-                }
-              ]
-            },
-            {
               "title": "Dessert 1",
               "meals": [
                 {
@@ -4064,6 +4000,70 @@
                     "values": [
                       2.1,
                       2.7
+                    ],
+                    "labels": [
+                      "students",
+                      "guests"
+                    ]
+                  },
+                  "highlight": false
+                }
+              ]
+            },
+            {
+              "title": "Buffet",
+              "meals": [
+                {
+                  "title": "Gratinierter Kartoffel- Brokkoli- Auflauf (VG,a,a1,f,1)\n Veganes Züricher Geschnetzeltes (VG,a,a1,f,3)\n Blattspinat (VG)\n Kräuter Zartweizen (VG,a,a1)",
+                  "allergens": [
+                    "VG",
+                    "a",
+                    "a1",
+                    "f",
+                    "1",
+                    "3"
+                  ],
+                  "allergensRaw": "VG,a,a1,f,1,3",
+                  "price": {
+                    "raw": "0,90 € / 1,30 €",
+                    "currency": "EUR",
+                    "values": [
+                      0.9,
+                      1.3
+                    ],
+                    "labels": [
+                      "students",
+                      "guests"
+                    ]
+                  },
+                  "highlight": false
+                }
+              ]
+            },
+            {
+              "title": "Tagessuppe",
+              "meals": [
+                {
+                  "title": "Sauer- Scharfer Gemüse Topf (VG,a,a1,f,j,k,l,1,2,9)",
+                  "allergens": [
+                    "VG",
+                    "a",
+                    "a1",
+                    "f",
+                    "j",
+                    "k",
+                    "l",
+                    "1",
+                    "2",
+                    "9"
+                  ],
+                  "allergensRaw": "VG,a,a1,f,j,k,l,1,2,9",
+                  "price": {
+                    "raw": "1,20 € / 2,00 €",
+                    "currency": "EUR",
+                    "values": [
+                      1.2,
+                      2
                     ],
                     "labels": [
                       "students",
@@ -4923,30 +4923,58 @@
           },
           "categories": [
             {
-              "title": "Tagessuppe",
+              "title": "Buffet",
               "meals": [
                 {
-                  "title": "Soja Schnetzel Topf (VG,a,a1,f,j,l,1,2)",
-                  "allergens": [
-                    "VG",
-                    "a",
-                    "a1",
-                    "f",
-                    "j",
-                    "l",
-                    "1",
-                    "2"
-                  ],
-                  "allergensRaw": "VG,a,a1,f,j,l,1,2",
+                  "title": "Geschlossen!!",
+                  "allergens": [],
+                  "allergensRaw": null,
                   "price": {
-                    "raw": "1,20 € / 2,00 €",
+                    "raw": "0,70 € / 1,00 €",
                     "currency": "EUR",
                     "values": [
-                      1.2,
-                      2
+                      0.7,
+                      1
                     ],
                     "labels": [
                       "students",
+                      "guests"
+                    ]
+                  },
+                  "highlight": false
+                }
+              ]
+            },
+            {
+              "title": "Tagessuppe",
+              "meals": [
+                {
+                  "title": "Geschlossen!!",
+                  "allergens": [],
+                  "allergensRaw": null,
+                  "price": null,
+                  "highlight": false
+                }
+              ]
+            },
+            {
+              "title": "Dessert 1",
+              "meals": [
+                {
+                  "title": "Geschlossen!!",
+                  "allergens": [],
+                  "allergensRaw": null,
+                  "price": {
+                    "raw": "0,80 € / 0,90 € / 0,00 €",
+                    "currency": "EUR",
+                    "values": [
+                      0.8,
+                      0.9,
+                      0
+                    ],
+                    "labels": [
+                      "students",
+                      "staff",
                       "guests"
                     ]
                   },
@@ -4958,59 +4986,20 @@
               "title": "Kuchen",
               "meals": [
                 {
-                  "title": "Winterlicher Cranberry Pie",
-                  "allergens": [
-                    "VG",
-                    "a",
-                    "a1",
-                    "f",
-                    "1"
-                  ],
-                  "allergensRaw": "VG,a,a1,f,1",
+                  "title": "Geschlossen!!",
+                  "allergens": [],
+                  "allergensRaw": null,
                   "price": {
-                    "raw": "2,10 € / 2,70 €",
+                    "raw": "0,80 € / 0,90 € / 0,00 €",
                     "currency": "EUR",
                     "values": [
-                      2.1,
-                      2.7
-                    ],
-                    "labels": [
-                      "students",
-                      "guests"
-                    ]
-                  },
-                  "highlight": false
-                }
-              ]
-            },
-            {
-              "title": "Buffet",
-              "meals": [
-                {
-                  "title": "Indische Blumenkohl-Pfanne (VG,f,1)\n Tofu Stir Fry -Pfannengerührt - (VG,a,a1,f,k)\n Buntes Ofengemüse mit Aioli (VG,f,j,l,3,5)\n Gebratene Harissa Kartoffeln (VG,2)",
-                  "allergens": [
-                    "VG",
-                    "a",
-                    "a1",
-                    "f",
-                    "j",
-                    "k",
-                    "l",
-                    "1",
-                    "2",
-                    "3",
-                    "5"
-                  ],
-                  "allergensRaw": "VG,a,a1,f,j,k,l,1,2,3,5",
-                  "price": {
-                    "raw": "0,90 € / 1,30 €",
-                    "currency": "EUR",
-                    "values": [
+                      0.8,
                       0.9,
-                      1.3
+                      0
                     ],
                     "labels": [
                       "students",
+                      "staff",
                       "guests"
                     ]
                   },
@@ -5022,56 +5011,10 @@
               "title": "Aktionsgericht",
               "meals": [
                 {
-                  "title": "Heißmacher Tex-Mex Eintopf  mit Joghurttopping dazu Baguette (VG,a,a1,a3,j,l,1,3,5)",
-                  "allergens": [
-                    "VG",
-                    "a",
-                    "a1",
-                    "a3",
-                    "j",
-                    "l",
-                    "1",
-                    "3",
-                    "5"
-                  ],
-                  "allergensRaw": "VG,a,a1,a3,j,l,1,3,5",
-                  "price": {
-                    "raw": "4,50 € / 6,40 €",
-                    "currency": "EUR",
-                    "values": [
-                      4.5,
-                      6.4
-                    ],
-                    "labels": [
-                      "students",
-                      "guests"
-                    ]
-                  },
-                  "highlight": false
-                }
-              ]
-            },
-            {
-              "title": "Dessert 1",
-              "meals": [
-                {
-                  "title": "Pfirsichjoghurt",
-                  "allergens": [
-                    "VG"
-                  ],
-                  "allergensRaw": "VG",
-                  "price": {
-                    "raw": "1,80 € / 2,40 €",
-                    "currency": "EUR",
-                    "values": [
-                      1.8,
-                      2.4
-                    ],
-                    "labels": [
-                      "students",
-                      "guests"
-                    ]
-                  },
+                  "title": "Geschlossen!!",
+                  "allergens": [],
+                  "allergensRaw": null,
+                  "price": null,
                   "highlight": false
                 }
               ]
