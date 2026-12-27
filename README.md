@@ -70,4 +70,5 @@ python3 -m http.server -d site   # then open http://localhost:8000
 - `src/recap/stats.ts` computes the figures, `src/recap/cards.ts` turns them into cards.
 - Dishes are matched by name, so a new side dish or spelling counts as a new dish.
 - The fonts Anybody and Barlow are bundled under the SIL Open Font License.
+- The newest recap asks whether its spelling winner will win again. The bet stays in the visitor's browser, and next year's spelling card settles it.
 - Play starts music, and the ♫ menu switches between two CC0 tracks or silence: ["Funky Disco Beats"](https://opengameart.org/content/funky-disco-beats-to-boogiewoogie-to) by Fupi and ["Funked Up"](https://opengameart.org/content/funked-up) by Joth. Years take turns with the default track. Cards change on the beat, so a new track in `src/recap/tracks.ts` needs its exact tempo.

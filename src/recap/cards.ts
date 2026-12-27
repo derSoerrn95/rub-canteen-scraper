@@ -194,39 +194,64 @@ ${p(sentences(
   };
 }
 
-/** Years take turns, so that neighbouring recaps do not tell the same joke. */
-const spelling = (stats: YearStats): Maybe =>
-  stats.year % 2 ? typos(stats) ?? tzatziki(stats) : tzatziki(stats) ?? typos(stats);
-
 function typos({typos: found}: YearStats): Maybe {
   if (found.length < 3) return null;
-  const shown = found.slice(0, 5);
+  // A long list shows its top three large and the rest as text.
+  const shown = found.slice(0, found.length > 5 ? 3 : 5);
+  const rest = found.slice(shown.length).map(({word}) => word);
+  const listed = rest.length > 16 ? [...rest.slice(0, 15), `${count(rest.length - 15)} more`] : rest;
   const potatoes = found.filter(({correct}) => /kartoffel/i.test(correct)).length;
   return {
-    id: "spelling", tone: "white", label: "Typos",
+    id: "typos", tone: "mustard", label: "Typos",
     html: `${h2("Proofreading was not on the menu")}
 <div class="spellings typos">${shown.map(({word, correct, count: n}) =>
       `<div><span class="word" style="font-size:min(${Math.min(9, 130 / word.length).toFixed(1)}cqi,7dvh);font-stretch:85%">${text(word)}</span><span class="n">${text(`for ${correct}${n > 1 ? `, ${count(n)} times` : ""}`)}</span></div>`).join("")}</div>
 ${p(sentences(
       `${capitalise(numberWord(found.length))} words went out with a letter too many or too few.`,
-      found.length > shown.length && `These ${numberWord(shown.length)} came up most.`,
-      potatoes > 1 && `${capitalise(numberWord(potatoes))} of them are about the Kartoffel, the potato.`))}`,
+      potatoes > 1 && `${capitalise(numberWord(potatoes))} of them are about the Kartoffel, the potato.`))}
+${note(sentences(
+      listed.length > 0 && `Also on the menus: ${list(listed)}.`,
+      rest.includes("Linencurry") && "The Linencurry was made of lentils (Linsen), not linen."))}`,
   };
 }
 
-function tzatziki({tzatziki}: YearStats): Maybe {
-  if (!tzatziki) return null;
-  const max = tzatziki.spellings[0]![1];
+function spelling({year, spelling: race}: YearStats, previous: YearStats | null): Maybe {
+  if (!race) return null;
+  const {word: winner, spellings} = race;
+  const before = previous?.spelling?.word;
+  const again = before === winner;
+  const isDip = winner === "tzatziki";
+  const max = spellings[0]![1];
+  const ways = capitalise(numberWord(spellings.length));
+  const title = !isDip ? `${ways} ways to write ${winner}`
+    : again ? "Still nobody agrees how to spell tzatziki" : "Nobody could agree how to spell tzatziki";
   return {
-    id: "spelling", tone: "white", label: "Tzatziki",
-    html: `${h2("Nobody could agree how to spell tzatziki")}
-<div class="spellings">${tzatziki.spellings.slice(0, 5).map(([word, n]) => {
+    id: "spelling", tone: "white", label: capitalise(winner),
+    html: `${h2(title)}
+<div class="spellings">${spellings.slice(0, 5).map(([word, n]) => {
       const size = n / max;
-      return `<div><span class="word" style="font-size:min(${(5.5 + 7.1 * size).toFixed(1)}cqi,${(4.2 + 7.4 * size).toFixed(1)}dvh);font-stretch:${60 + Math.round(65 * size)}%">${text(word)}</span><span class="n">${n === 1 ? "once" : `${count(n)} times`}</span></div>`;
+      return `<div><span class="word" style="font-size:min(${((5.5 + 7.1 * size) * Math.min(1, 8 / word.length)).toFixed(1)}cqi,${(4.2 + 7.4 * size).toFixed(1)}dvh);font-stretch:${60 + Math.round(65 * size)}%">${text(word)}</span><span class="n">${n === 1 ? "once" : `${count(n)} times`}</span></div>`;
     }).join("")}</div>
 ${p(sentences(
-      `${capitalise(numberWord(tzatziki.spellings.length))} spellings for one dip across the year’s menus.`,
-      !tzatziki.zaziki && "“Zaziki”, common elsewhere in Germany, never appeared."))}`,
+      `${ways} spellings for one ${isDip ? "dip" : "word"} across the year’s menus.`,
+      again && `It won in ${year - 1}, too.`,
+      before && !again && `In ${year - 1}, the winner was ${before}.`,
+      isDip && !race.zaziki && "“Zaziki”, common elsewhere in Germany, never appeared."))}
+${before ? `<p id="bet-result" data-again="${again ? "yes" : "no"}" data-right="You bet on exactly that." data-wrong="${esc(again ? "You bet on a new winner. Not this time." : `You bet on ${before}. Not this time.`)}" hidden></p>` : ""}`,
+  };
+}
+
+/** Only for the newest recap: later ones already know the answer. recap.js keeps the bet for next year’s spelling card. */
+function bet({year, spelling: race}: YearStats): Maybe {
+  if (!race) return null;
+  return {
+    id: "bet", tone: "tomato", label: "Your bet", columns: true,
+    html: `<div>${h2(`Will ${race.word} win again in ${year + 1}?`)}
+${p(sentences(
+      `${capitalise(numberWord(race.spellings.length))} spellings are hard to beat.`,
+      race.rival && `The closest rival, ${race.rival.word}, managed ${numberWord(race.rival.spellings.length)}.`))}
+<p id="bet-note" role="status" data-noted="${esc(`Noted in this browser. The ${year + 1} recap opens on 1 December.`)}" data-blocked="Good choice, but this browser won’t let the page remember it.">Place your bet.</p></div>
+<div id="bets"><button type="button" value="yes" aria-pressed="false">Yes, some things never change</button><button type="button" value="no" aria-pressed="false">No, a new word takes over</button></div>`,
   };
 }
 
@@ -398,9 +423,9 @@ ${note(`Unofficial. Built from the public AKAFÖ menus, ${shortDate(stats.days[0
 }
 
 /** The cards of one year. Those the data cannot support are left out. */
-export function cardsOf(stats: YearStats, previous: YearStats | null): Card[] {
+export function cardsOf(stats: YearStats, previous: YearStats | null, isNewest = false): Card[] {
   return [
-    cover(stats), menu(stats), guess(stats), top(stats), charts(stats), genre(stats), loop(stats), fish(stats), spelling(stats),
-    season(stats), once(stats), who(stats), doener(stats, previous), prices(stats), versus(stats), summary(stats),
+    cover(stats), menu(stats), guess(stats), top(stats), charts(stats), genre(stats), loop(stats), fish(stats), spelling(stats, previous), typos(stats),
+    isNewest ? bet(stats) : null, season(stats), once(stats), who(stats), doener(stats, previous), prices(stats), versus(stats), summary(stats),
   ].filter((card): card is Card => card !== null);
 }

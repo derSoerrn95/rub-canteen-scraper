@@ -41,7 +41,7 @@ mkdirSync(OUTPUT, {recursive: true});
 cpSync(ASSETS, join(OUTPUT, "assets"), {recursive: true});
 for (const year of released) {
   mkdirSync(join(OUTPUT, String(year.year)));
-  writeFileSync(join(OUTPUT, String(year.year), "index.html"), renderYear(year, stats.get(year.year - 1) ?? null, options));
+  writeFileSync(join(OUTPUT, String(year.year), "index.html"), renderYear(year, stats.get(year.year - 1) ?? null, options, year === released[released.length - 1]));
   console.log(`Built ${year.year}: ${year.days.length} serving days, dish of the year: ${year.top.name} (${year.top.dates.length} days)`);
 }
 writeFileSync(join(OUTPUT, "index.html"), renderStart(released, days, preview ? null : upcomingYear(today), options));

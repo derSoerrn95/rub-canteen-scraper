@@ -9,6 +9,7 @@ const touch = matchMedia("(pointer: coarse)");
 const music = $("music");
 /** Cards start to slide this much early (seconds), so that they land on the beat. */
 const LEAD = 0.25;
+const year = Number(document.body.dataset.year);
 let current = 0;
 let playing = false;
 let guessed = false;
@@ -19,6 +20,10 @@ let song = null;
 /** Seconds per bar and bars per card. Cards change on the beat of the chosen track. */
 let bar = 2;
 let barsPerCard = 4;
+
+// Storage can be blocked.
+const recall = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+const remember = (key, value) => { try { localStorage.setItem(key, value); return true; } catch { return false; } };
 
 const go = (index) => track.scrollTo({left: cards[Math.max(0, Math.min(last, index))].offsetLeft});
 
@@ -133,16 +138,13 @@ function choose(choice) {
 
 // Silence is remembered for all years, a track only for its own: every year has its own default.
 const SILENCE = "mensa-music";
-const PICKED = `mensa-music-${document.body.dataset.year}`;
-let stored = null;
-try { stored = localStorage.getItem(SILENCE) === "off" ? "off" : localStorage.getItem(PICKED); } catch { /* storage is blocked */ }
+const PICKED = `mensa-music-${year}`;
+const stored = recall(SILENCE) === "off" ? "off" : recall(PICKED);
 choose(choices.find((choice) => choice.value === stored) ?? choices.find((choice) => choice.defaultChecked));
 menu.addEventListener("change", (event) => {
   choose(event.target);
-  try {
-    localStorage.setItem(SILENCE, song ? "on" : "off");
-    if (song) localStorage.setItem(PICKED, event.target.value);
-  } catch { /* storage is blocked */ }
+  remember(SILENCE, song ? "on" : "off");
+  if (song) remember(PICKED, event.target.value);
   if (!song) stopMusic();
   else if (playing) startMusic();
 });
@@ -169,7 +171,7 @@ for (const end of ["touchend", "touchcancel"]) track.addEventListener(end, () =>
 
 // Like any story: tap the right side for the next card, the left third to go back.
 track.addEventListener("click", (event) => {
-  if (!touch.matches || event.target.closest("button, a, textarea, #options, #calendar") || String(getSelection())) return;
+  if (!touch.matches || event.target.closest("button, a, textarea, #options, #bets, #calendar") || String(getSelection())) return;
   // This tap only closed the music menu.
   if (performance.now() - menuClosed < 500) return;
   go(event.clientX < innerWidth / 3 ? current - 1 : current + 1);
@@ -192,6 +194,23 @@ $("options").onclick = (event) => {
   // About 4.5 seconds to read the verdict, whatever the tempo
   arm(4.5 / bar);
 };
+
+// Bet on next year's spelling, answered on the spelling card of that recap
+const bets = [...document.querySelectorAll("#bets button")];
+function showBet(value, noted = true) {
+  bets.forEach((button) => button.setAttribute("aria-pressed", String(button.value === value)));
+  $("bet-note").textContent = noted ? $("bet-note").dataset.noted : $("bet-note").dataset.blocked;
+}
+bets.forEach((button) => { button.onclick = () => showBet(button.value, remember(`mensa-bet-${year + 1}`, button.value)); });
+const placed = recall(`mensa-bet-${year + 1}`);
+if (bets.length && placed) showBet(placed);
+
+const result = $("bet-result");
+const lastBet = recall(`mensa-bet-${year}`);
+if (result && lastBet) {
+  result.textContent = lastBet === result.dataset.again ? result.dataset.right : result.dataset.wrong;
+  result.hidden = false;
+}
 
 // Calendar: point at or drag across the boxes
 const caption = $("caption");

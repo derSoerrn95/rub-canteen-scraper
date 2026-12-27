@@ -40,8 +40,8 @@ function head(title: string, description: string, address: string, base: string,
 `;
 }
 
-export function renderYear(stats: YearStats, previous: YearStats | null, options: SiteOptions): string {
-  const cards = cardsOf(stats, previous);
+export function renderYear(stats: YearStats, previous: YearStats | null, options: SiteOptions, isNewest = false): string {
+  const cards = cardsOf(stats, previous, isNewest);
   const title = `Mensa Reheated ${stats.year}`;
   const description = `The ${stats.year} menus of the canteens at Ruhr University Bochum as a swipeable year in review: dish of the year, repeats, prices and one-hit wonders.`;
   return `${head(title, description, `${options.url}${stats.year}/`, "../", options)}<script type="module" src="../assets/recap.js?v=${options.version}"></script>

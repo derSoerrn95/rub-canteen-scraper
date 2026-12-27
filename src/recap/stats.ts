@@ -28,6 +28,12 @@ export interface CanteenStats {
   readonly ranking: readonly RankRow[];
 }
 
+export interface SpellingRace {
+  readonly word: string;
+  /** Every way it was written, most frequent first */
+  readonly spellings: readonly (readonly [string, number])[];
+}
+
 export interface YearStats {
   readonly year: number;
   readonly days: readonly string[];
@@ -63,8 +69,9 @@ export interface YearStats {
     readonly allOnWeekday: number;
     readonly tunaPizza: boolean;
   } | null;
-  readonly tzatziki: {readonly spellings: readonly (readonly [string, number])[]; readonly zaziki: boolean} | null;
-  /** Words with one letter too many or too few, most frequent first */
+/** The word written in the most ways, and the runner-up unless there is a tie */
+  readonly spelling: (SpellingRace & {readonly rival: SpellingRace | null; readonly zaziki: boolean}) | null;
+  /** Words with one letter too many or too few: most frequent first, then by how common the correct word is */
   readonly typos: readonly {readonly word: string; readonly correct: string; readonly count: number}[];
   readonly season: {
     readonly ingredient: string;
@@ -241,17 +248,8 @@ function findFishDay(entries: readonly Entry[], mains: readonly Entry[]): YearSt
   };
 }
 
-function countTzatziki(entries: readonly Entry[]): YearStats["tzatziki"] {
-  const counts = new Map<string, number>();
-  for (const entry of entries) {
-    for (const [word] of entry.raw.matchAll(/\b[TZ][sz]{0,2}a[tsz]{1,3}iki\b/g)) counts.set(word, (counts.get(word) ?? 0) + 1);
-  }
-  const spellings = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  return spellings.length >= 3 ? {spellings, zaziki: counts.has("Zaziki")} : null;
-}
-
-/** Valid spellings that look like typos, and tzatziki, which has a card of its own */
-const NO_TYPO = /^züricher$|iki$/i;
+/** Common variants that look like typos, and tzatziki, which has a card of its own */
+const NO_TYPO = /^(?:züricher|massala|pieroggen)$|iki$/i;
 
 /** Every word of the listings with the ways it was written, counted once per listing */
 function wordsOf(entries: readonly Entry[]): Map<string, string[]> {
@@ -283,8 +281,31 @@ function findTypos(entries: readonly Entry[], all: readonly Entry[]): YearStats[
     const matches = known.filter(([other, others]) => isSlip(key, other) && others.length >= 3 * total.get(key)!);
     if (!matches.length) return [];
     const correct = matches.reduce((best, match) => (match[1].length > best[1].length ? match : best));
-    return [{word: mostCommon(uses), correct: mostCommon(correct[1]), count: uses.length}];
-  }).sort((a, b) => b.count - a.count || a.word.localeCompare(b.word, "de"));
+    return [{word: mostCommon(uses), correct: mostCommon(correct[1]), count: uses.length, usual: correct[1].length}];
+  }).sort((a, b) => b.count - a.count || b.usual - a.usual || a.word.localeCompare(b.word, "de"))
+    .map(({word, correct, count}) => ({word, correct, count}));
+}
+
+/** Which word was written in the most ways? Tzatziki has rules of its own, all others compete with their typos. */
+function findSpelling(entries: readonly Entry[], typos: YearStats["typos"]): YearStats["spelling"] {
+  const dip = new Map<string, number>();
+  for (const entry of entries) {
+    for (const [word] of entry.raw.matchAll(/\b[TZ][sz]{0,2}a[tsz]{1,3}iki\b/g)) dip.set(word, (dip.get(word) ?? 0) + 1);
+  }
+  const uses = wordsOf(entries);
+  const race = [
+    {word: "tzatziki", spellings: [...dip]},
+    ...[...groupBy(typos, ({correct}) => correct)].map(([word, slips]) => ({
+      word,
+      spellings: [[word, uses.get(word.toLowerCase())?.length ?? 0] as [string, number], ...slips.map((slip): [string, number] => [slip.word, slip.count])],
+    })),
+  ].map(({word, spellings}) => ({
+    word, spellings: spellings.filter(([, n]) => n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
+  })).sort((a, b) => b.spellings.length - a.spellings.length);
+  const [first, second, third] = race;
+  if (!first || first.spellings.length < 3) return null;
+  const tie = !second || second.spellings.length < 2 || second.spellings.length === third?.spellings.length;
+  return {...first, rival: tie ? null : second, zaziki: dip.has("Zaziki")};
 }
 
 /** The ingredient most concentrated in a single month. */
@@ -428,6 +449,7 @@ export function computeYear(all: readonly Entry[], year: number): YearStats | nu
   if (days.length < MIN_SERVING_DAYS || dishes.length < 4) return null;
 
   const best = dishes[0]!;
+  const typos = findTypos(entries, all);
   const slugs = unique(mains.map((entry) => entry.canteen));
   const listings = groupBy(mains, (entry) => entry.key);
   const once = mains.filter((entry) => listings.get(entry.key)!.length === 1);
@@ -466,8 +488,8 @@ export function computeYear(all: readonly Entry[], year: number): YearStats | nu
       .filter((genre) => genre.count > 0).sort((a, b) => b.count - a.count).slice(0, 5),
     loop: findLoop(all.filter((entry) => entry.course === "main"), slugs, prefix),
     fish: findFishDay(entries, mains),
-    tzatziki: countTzatziki(entries),
-    typos: findTypos(entries, all),
+    spelling: findSpelling(entries, typos),
+    typos,
     season: findSeason(entries),
     once: {count: once.length, examples: pickOneOffs(once, dishes.map((dish) => dish.name), 6)},
     doener: doener.length ? {

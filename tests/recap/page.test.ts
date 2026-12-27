@@ -20,7 +20,7 @@ describe("recorded years", () => {
   test("2026 tells the full story", () => {
     const cards = cardText(recorded, 2026);
     expect(Object.keys(cards)).toEqual([
-      "cover", "menu", "guess", "top", "charts", "genre", "loop", "fish", "spelling", "season", "once", "who", "doener", "prices", "versus", "summary",
+      "cover", "menu", "guess", "top", "charts", "genre", "loop", "fish", "spelling", "typos", "season", "once", "who", "doener", "prices", "versus", "summary",
     ]);
     expect(cards.top).toContain("served it on 29 days, at €4.30 for students every time");
     expect(cards.loop).toContain("54% of a week’s main dishes");
@@ -28,7 +28,12 @@ describe("recorded years", () => {
     expect(cards.prices).toContain("31 dishes got dearer, 4 got cheaper");
     expect(cards.versus).toContain("cost the same as in 2025");
     expect(cards.spelling).toContain("Tzsatziki 2 times");
-    expect(cards.spelling).toContain("Five spellings for one dip");
+    expect(cards.spelling).toContain("Still nobody agrees how to spell tzatziki");
+    expect(cards.spelling).toContain("Five spellings for one dip across the year’s menus. It won in 2025, too.");
+    expect(cards.typos).toContain("Katoffeln for Kartoffeln, 10 times");
+    expect(cards.typos).toContain("18 words went out with a letter too many or too few. Three of them are about the Kartoffel");
+    expect(cards.typos).toMatch(/Also on the menus: .*Pommmes.*Linencurry/);
+    expect(cards.typos).not.toMatch(/Massala|Pieroggen|Züricher|Tzsatziki/);
   });
 
   test("2025 only claims what ten weeks can show", () => {
@@ -36,8 +41,9 @@ describe("recorded years", () => {
     expect(cards.cover).toContain("from 20 October, the day these records begin");
     expect(cards.top).toContain("Entenkeule");
     expect(cards.season).toContain("December belonged to Ente");
-    expect(cards.spelling).toContain("Katoffeln for Kartoffeln");
-    expect(cards.spelling).toContain("Five words went out with a letter too many or too few. Three of them are about the Kartoffel");
+    expect(cards.spelling).toContain("Four spellings for one dip across the year’s menus. “Zaziki”");
+    expect(cards.typos).toContain("Katoffeln for Kartoffeln");
+    expect(cards.typos).toContain("Five words went out with a letter too many or too few. Three of them are about the Kartoffel");
     expect(cards).not.toHaveProperty("loop");
     expect(cards).not.toHaveProperty("versus");
   });
@@ -46,7 +52,7 @@ describe("recorded years", () => {
     const next = recorded.filter(({date}) => date.startsWith("2026"))
       .map((item) => ({...item, date: addDays(item.date, 364), studentPrice: item.studentPrice && Math.round(item.studentPrice * 11) / 10}));
     const cards = cardText([...recorded, ...next], 2027);
-    expect(Object.keys(cards)).toHaveLength(16);
+    expect(Object.keys(cards)).toHaveLength(17);
     expect(cards.cover).toContain("2027");
     expect(cards.doener).toContain("€5.20");
     expect(cards.versus).toContain("of dishes cost more than in 2026");
@@ -56,6 +62,27 @@ describe("recorded years", () => {
     const raised = recorded.map((item) => (item.category === "Döner" && item.date > "2026-06-01" ? {...item, studentPrice: 5.2} : item));
     expect(cardText(raised, 2026).doener).toContain("Even the Döner went up €5.20");
   });
+});
+
+test("only the newest recap asks whether the winner will win again", () => {
+  const [first, second] = [computeYear(recorded, 2025)!, computeYear(recorded, 2026)!];
+  expect(cardsOf(first, null).map(({id}) => id)).not.toContain("bet");
+  const card = plain(cardsOf(second, first, true).find(({id}) => id === "bet")!.html);
+  expect(card).toContain("Will tzatziki win again in 2027?");
+  expect(card).toContain("Five spellings are hard to beat. The closest rival, Champignonsauce, managed three.");
+});
+
+test("a new spelling winner takes over by itself and settles the bet", () => {
+  const next = recorded.filter(({date}) => date.startsWith("2026")).map((item) => ({...item, date: addDays(item.date, 364)}));
+  const spelling = (entries: readonly Entry[]): string =>
+    cardsOf(computeYear(entries, 2027)!, computeYear(entries, 2026)).find(({id}) => id === "spelling")!.html;
+  const same = spelling([...recorded, ...next]);
+  expect(same).toContain('data-again="yes"');
+  expect(plain(same)).toContain("It won in 2026, too.");
+  const fresh = spelling([...recorded, ...next.map((item) => ({...item, raw: item.raw.replace(/T[sz]+a[tsz]+iki/g, "Quark")}))]);
+  expect(fresh).toContain('data-again="no"');
+  expect(plain(fresh)).toContain("Three ways to write Champignonsauce");
+  expect(plain(fresh)).toContain("In 2026, the winner was tzatziki.");
 });
 
 test("dish names cannot inject markup", () => {
