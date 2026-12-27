@@ -53,3 +53,20 @@ curl -s "https://raw.githubusercontent.com/derSoerrn95/rub-canteen-scraper/refs/
 
 ## CI Automation
 A GitHub Action (`.github/workflows/fetch-menus.yml`) runs every morning, installs dependencies, executes the scraper, and commits any new or updated JSON snapshots back to the repository.
+
+## Mensa Reheated
+A year in review for the three canteens, in the style of a music app's yearly recap: https://dersoerrn95.github.io/rub-canteen-scraper/
+
+It is built from `data/menus` alone and published by `.github/workflows/pages.yml` after every successful scrape. Each year gets its own page as soon as 1 December comes; until then the start page announces it. A card only appears if the data supports it, so a short year such as 2025 (records start on 20 October) tells a shorter story.
+
+```bash
+bun test
+bun run build:site               # writes site/
+bun run build:site --preview     # also builds the current year before December
+python3 -m http.server -d site   # then open http://localhost:8000
+```
+
+- `src/recap/menus.ts` reads the weekly files and sorts out allergen codes, "sold out" notes and courses.
+- `src/recap/stats.ts` computes the figures, `src/recap/cards.ts` turns them into cards.
+- Dishes are matched by name, so a new side dish or spelling counts as a new dish.
+- The fonts Anybody and Barlow are bundled under the SIL Open Font License.

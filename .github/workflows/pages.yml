@@ -1,0 +1,70 @@
+name: Publish Mensa Reheated
+
+on:
+  # Commits pushed by the scraper do not start other workflows, so follow its runs instead.
+  workflow_run:
+    workflows: ["Fetch RUB Mensa Menus"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - "data/menus/**"
+      - "scripts/build-site.ts"
+      - "src/recap/**"
+      - "tests/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Test
+        run: bun test
+
+      - name: Look up the site address
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build
+        run: bun run build:site
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      - name: Upload
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

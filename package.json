@@ -1,11 +1,14 @@
 {
   "name": "rub-mensa-scraper",
   "devDependencies": {
+    "@types/bun": "^1.5.0",
     "@types/node": "^25.3.3"
   },
   "private": true,
   "scripts": {
-    "fetch:menus": "bun run scripts/fetch-menus.ts"
+    "fetch:menus": "bun run scripts/fetch-menus.ts",
+    "build:site": "bun run scripts/build-site.ts",
+    "test": "bun test"
   },
   "type": "module"
 }

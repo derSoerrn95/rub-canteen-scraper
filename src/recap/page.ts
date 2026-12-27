@@ -1,0 +1,80 @@
+import {cardsOf} from "./cards";
+import {esc, plural, shortDate} from "./format";
+import {splitName} from "./stats";
+import type {YearStats} from "./stats";
+
+export interface SiteOptions {
+  /** Absolute address of the start page, with a trailing slash */
+  readonly url: string;
+  /** Changes whenever CSS or JS change, so that phones never mix old and new files */
+  readonly version: string;
+}
+
+const REPOSITORY = "https://github.com/derSoerrn95/rub-canteen-scraper";
+const TONES = {tomato: "#c92c14"};
+const ICON = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#c92c14"/><circle cx="16" cy="16" r="11" fill="#fff"/><path d="M16 8a8 8 0 0 1 0 16z" fill="#e8641b"/><path d="M16 8a8 8 0 0 0 0 16z" fill="#ffc72c"/></svg>');
+
+function head(title: string, description: string, address: string, base: string, {url, version}: SiteOptions): string {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${esc(title)}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="${esc(description)}">
+<meta name="theme-color" content="${TONES.tomato}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(address)}">
+<meta property="og:image" content="${esc(url)}assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${esc(address)}">
+<link rel="icon" href="${ICON}">
+<link rel="preload" href="${base}assets/fonts/anybody-400-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${base}assets/recap.css?v=${version}">
+`;
+}
+
+export function renderYear(stats: YearStats, previous: YearStats | null, options: SiteOptions): string {
+  const cards = cardsOf(stats, previous);
+  const title = `Mensa Reheated ${stats.year}`;
+  const description = `The ${stats.year} menus of the canteens at Ruhr University Bochum as a swipeable year in review: dish of the year, repeats, prices and one-hit wonders.`;
+  return `${head(title, description, `${options.url}${stats.year}/`, "../", options)}<script type="module" src="../assets/recap.js?v=${options.version}"></script>
+</head>
+<body class="story">
+<nav id="progress" aria-label="Choose a card">${cards.map((card, i) => `<button type="button" aria-label="${esc(`Card ${i + 1}: ${card.label}`)}"><i></i></button>`).join("")}</nav>
+<main id="track" tabindex="0" aria-roledescription="carousel" aria-label="${esc(`${title}, ${cards.length} cards`)}">
+${cards.map((card, i) => `<section id="${card.id}" class="${card.tone}" role="group" aria-roledescription="slide" aria-label="${esc(`${i + 1} of ${cards.length}: ${card.label}`)}"><div class="in${card.columns ? " columns" : ""}">
+${card.html}
+</div></section>`).join("\n")}
+</main>
+<div id="nav"><button type="button" id="back" disabled>Back</button><button type="button" id="play">Play</button><button type="button" id="next">Next</button></div>
+<p class="vh" id="live" role="status"></p>
+</body>
+</html>
+`;
+}
+
+const BANDS = ["mustard", "beet", "white", "sea"];
+
+export function renderStart(years: readonly YearStats[], upcoming: number | null, options: SiteOptions): string {
+  const newest = [...years].sort((a, b) => b.year - a.year);
+  const description = "What the canteens at Ruhr University Bochum served, year by year, and how often it came back.";
+  return `${head("Mensa Reheated", description, options.url, "", options)}</head>
+<body>
+<div class="start">
+<header><h1>Mensa Reheated</h1><p>${esc(description)}</p></header>
+<main><ol>
+${newest.map((stats, i) => `<li class="${BANDS[i % BANDS.length]}"><a href="${stats.year}/"><span class="word">${stats.year}</span><span>${esc(`${splitName(stats.top.name)[0]} led the year with ${plural(stats.top.dates.length, "day")}.`)}${stats.days[0]!.slice(5) > "01-31" ? ` ${esc(`Records begin on ${shortDate(stats.days[0]!)}.`)}` : ""}</span></a></li>`).join("\n")}
+${upcoming ? `<li class="tomato soon"><div><span class="word">${upcoming}</span><span>Still cooking. Opens on 1 December.</span></div></li>` : ""}
+</ol></main>
+<footer>Unofficial and not affiliated with AKAFÖ. Built every day from the public menus. <a href="${REPOSITORY}">Code and data on GitHub</a></footer>
+</div>
+</body>
+</html>
+`;
+}
