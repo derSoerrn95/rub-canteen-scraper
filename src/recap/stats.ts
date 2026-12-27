@@ -64,6 +64,8 @@ export interface YearStats {
     readonly tunaPizza: boolean;
   } | null;
   readonly tzatziki: {readonly spellings: readonly (readonly [string, number])[]; readonly zaziki: boolean} | null;
+  /** Words with one letter too many or too few, most frequent first */
+  readonly typos: readonly {readonly word: string; readonly correct: string; readonly count: number}[];
   readonly season: {
     readonly ingredient: string;
     readonly english: string;
@@ -242,10 +244,47 @@ function findFishDay(entries: readonly Entry[], mains: readonly Entry[]): YearSt
 function countTzatziki(entries: readonly Entry[]): YearStats["tzatziki"] {
   const counts = new Map<string, number>();
   for (const entry of entries) {
-    for (const [word] of entry.raw.matchAll(/\b(?:T[sz]a(?:tz|z|ts)iki|Zaziki)\b/g)) counts.set(word, (counts.get(word) ?? 0) + 1);
+    for (const [word] of entry.raw.matchAll(/\b[TZ][sz]{0,2}a[tsz]{1,3}iki\b/g)) counts.set(word, (counts.get(word) ?? 0) + 1);
   }
   const spellings = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  return spellings.length >= 3 ? {spellings: spellings.slice(0, 5), zaziki: counts.has("Zaziki")} : null;
+  return spellings.length >= 3 ? {spellings, zaziki: counts.has("Zaziki")} : null;
+}
+
+/** Valid spellings that look like typos, and tzatziki, which has a card of its own */
+const NO_TYPO = /^züricher$|iki$/i;
+
+/** Every word of the listings with the ways it was written, counted once per listing */
+function wordsOf(entries: readonly Entry[]): Map<string, string[]> {
+  const words = new Map<string, string[]>();
+  for (const entry of entries) {
+    for (const word of new Set(entry.raw.replace(/\([^)]*\)/g, " ").match(/\p{L}{6,}/gu) ?? [])) {
+      const key = word.toLowerCase();
+      words.set(key, [...(words.get(key) ?? []), word]);
+    }
+  }
+  return words;
+}
+
+/** One letter too many or too few. Not at either end, where German words change by grammar. */
+function isSlip(a: string, b: string): boolean {
+  const [short, long] = a.length < b.length ? [a, b] : [b, a];
+  if (long.length - short.length !== 1 || long.startsWith(short) || long.endsWith(short)) return false;
+  let i = 0;
+  while (short[i] === long[i]) i++;
+  return short.slice(i) === long.slice(i + 1);
+}
+
+/** Rare words that are one letter off a word used at least three times as often on all menus */
+function findTypos(entries: readonly Entry[], all: readonly Entry[]): YearStats["typos"] {
+  const known = [...wordsOf(all)];
+  const total = new Map(known.map(([key, uses]) => [key, uses.length]));
+  return [...wordsOf(entries)].flatMap(([key, uses]) => {
+    if (key.length < 7 || NO_TYPO.test(key)) return [];
+    const matches = known.filter(([other, others]) => isSlip(key, other) && others.length >= 3 * total.get(key)!);
+    if (!matches.length) return [];
+    const correct = matches.reduce((best, match) => (match[1].length > best[1].length ? match : best));
+    return [{word: mostCommon(uses), correct: mostCommon(correct[1]), count: uses.length}];
+  }).sort((a, b) => b.count - a.count || a.word.localeCompare(b.word, "de"));
 }
 
 /** The ingredient most concentrated in a single month. */
@@ -428,6 +467,7 @@ export function computeYear(all: readonly Entry[], year: number): YearStats | nu
     loop: findLoop(all.filter((entry) => entry.course === "main"), slugs, prefix),
     fish: findFishDay(entries, mains),
     tzatziki: countTzatziki(entries),
+    typos: findTypos(entries, all),
     season: findSeason(entries),
     once: {count: once.length, examples: pickOneOffs(once, dishes.map((dish) => dish.name), 6)},
     doener: doener.length ? {

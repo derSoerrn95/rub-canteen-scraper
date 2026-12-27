@@ -7,9 +7,6 @@ const progress = [...$("progress").children];
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const touch = matchMedia("(pointer: coarse)");
 const music = $("music");
-/** One 4/4 bar of the music at 87 BPM. Cards stay for three of them and change on the beat. */
-const BAR = (4 * 60) / 87;
-const BARS_PER_CARD = 3;
 /** Cards start to slide this much early (seconds), so that they land on the beat. */
 const LEAD = 0.25;
 let current = 0;
@@ -17,21 +14,22 @@ let playing = false;
 let guessed = false;
 let timer;
 let fading;
-let musicOn = true;
-try { musicOn = localStorage.getItem("mensa-music") !== "off"; } catch { /* storage is blocked */ }
-
-document.body.style.setProperty("--hold", `${BAR * BARS_PER_CARD}s`);
+/** The chosen track, or null for silence */
+let song = null;
+/** Seconds per bar and bars per card. Cards change on the beat of the chosen track. */
+let bar = 2;
+let barsPerCard = 4;
 
 const go = (index) => track.scrollTo({left: cards[Math.max(0, Math.min(last, index))].offsetLeft});
 
 /** Seconds until the music has played about `bars` more bars, rounded to a downbeat */
 function untilDownbeat(bars) {
-  if (music.paused) return bars * BAR;
+  if (music.paused) return bars * bar;
   const now = music.currentTime;
-  return Math.max(BAR / 2, Math.round(now / BAR + bars) * BAR - now - LEAD);
+  return Math.max(bar / 2, Math.round(now / bar + bars) * bar - now - LEAD);
 }
 
-function arm(bars = BARS_PER_CARD) {
+function arm(bars = barsPerCard) {
   clearTimeout(timer);
   // The guess waits for an answer.
   if (!playing || (cards[current].id === "guess" && !guessed)) return;
@@ -40,7 +38,8 @@ function arm(bars = BARS_PER_CARD) {
 
 function startMusic() {
   clearInterval(fading);
-  if (!musicOn) return;
+  if (!song) return;
+  if (music.getAttribute("src") !== song) music.src = song;
   music.volume = 1;
   // Without sound (blocked, offline) the cards simply play in silence.
   music.play().then(() => playing && arm(), () => {});
@@ -118,22 +117,49 @@ $("play").onclick = () => {
 };
 progress.forEach((button, i) => { button.onclick = () => go(i); });
 
-const musicButton = $("music-toggle");
-musicButton.setAttribute("aria-pressed", String(musicOn));
-musicButton.onclick = () => {
-  musicOn = !musicOn;
-  musicButton.setAttribute("aria-pressed", String(musicOn));
-  try { localStorage.setItem("mensa-music", musicOn ? "on" : "off"); } catch { /* storage is blocked */ }
-  if (!musicOn) stopMusic();
+// Music menu
+const menu = $("music-menu");
+const choices = [...menu.querySelectorAll("input")];
+
+function choose(choice) {
+  choice.checked = true;
+  const {src, bar: seconds, bars} = choice.dataset;
+  song = src ?? null;
+  if (song) [bar, barsPerCard] = [Number(seconds), Number(bars)];
+  document.body.style.setProperty("--hold", `${bar * barsPerCard}s`);
+  $("music-button").classList.toggle("off", !song);
+  $("music-button").setAttribute("aria-label", `Music: ${choice.parentNode.querySelector("b").textContent}`);
+}
+
+// Silence is remembered for all years, a track only for its own: every year has its own default.
+const SILENCE = "mensa-music";
+const PICKED = `mensa-music-${document.body.dataset.year}`;
+let stored = null;
+try { stored = localStorage.getItem(SILENCE) === "off" ? "off" : localStorage.getItem(PICKED); } catch { /* storage is blocked */ }
+choose(choices.find((choice) => choice.value === stored) ?? choices.find((choice) => choice.defaultChecked));
+menu.addEventListener("change", (event) => {
+  choose(event.target);
+  try {
+    localStorage.setItem(SILENCE, song ? "on" : "off");
+    if (song) localStorage.setItem(PICKED, event.target.value);
+  } catch { /* storage is blocked */ }
+  if (!song) stopMusic();
   else if (playing) startMusic();
-};
+});
+// Browsers without popovers step through the choices instead.
+if (!("popover" in HTMLElement.prototype)) {
+  $("music-button").onclick = () => choices[(choices.findIndex((choice) => choice.checked) + 1) % choices.length].click();
+}
+let menuClosed = -Infinity;
+menu.addEventListener("beforetoggle", (event) => { if (event.newState === "closed") menuClosed = performance.now(); });
+
 // Headphones pulled out, a call coming in, or the phone put away
-music.addEventListener("pause", () => { if (playing && musicOn) stop(); });
+music.addEventListener("pause", () => { if (playing && song && music.paused) stop(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden && playing) stop(); });
 
 addEventListener("keydown", (event) => {
   const step = {ArrowRight: 1, ArrowLeft: -1}[event.key];
-  if (!step || event.altKey || event.ctrlKey || event.metaKey || event.target.matches("textarea")) return;
+  if (!step || event.altKey || event.ctrlKey || event.metaKey || event.target.matches("textarea, input")) return;
   event.preventDefault();
   go(current + step);
 });
@@ -144,6 +170,8 @@ for (const end of ["touchend", "touchcancel"]) track.addEventListener(end, () =>
 // Like any story: tap the right side for the next card, the left third to go back.
 track.addEventListener("click", (event) => {
   if (!touch.matches || event.target.closest("button, a, textarea, #options, #calendar") || String(getSelection())) return;
+  // This tap only closed the music menu.
+  if (performance.now() - menuClosed < 500) return;
   go(event.clientX < innerWidth / 3 ? current - 1 : current + 1);
 });
 
@@ -161,7 +189,8 @@ $("options").onclick = (event) => {
   }
   $("verdict").textContent = "win" in picked.dataset ? $("verdict").dataset.right : $("verdict").dataset.wrong;
   $("next").focus({preventScroll: true});
-  arm(1);
+  // About 4.5 seconds to read the verdict, whatever the tempo
+  arm(4.5 / bar);
 };
 
 // Calendar: point at or drag across the boxes

@@ -3,6 +3,7 @@ import {
   WEEKDAYS, canteenName, capitalise, change, count, esc, euro, inSentence, list, longDate, monthName, numberWord, percent, plural, shortDate,
 } from "./format";
 import {GENRES, splitName, weekdayOf} from "./stats";
+import {TRACKS} from "./tracks";
 import type {CanteenStats, PriceMove, RankRow, YearStats} from "./stats";
 
 export type Tone = "tomato" | "mustard" | "beet" | "sea" | "herb" | "white";
@@ -193,15 +194,35 @@ ${p(sentences(
   };
 }
 
-function spelling({tzatziki}: YearStats): Maybe {
+/** Years take turns, so that neighbouring recaps do not tell the same joke. */
+const spelling = (stats: YearStats): Maybe =>
+  stats.year % 2 ? typos(stats) ?? tzatziki(stats) : tzatziki(stats) ?? typos(stats);
+
+function typos({typos: found}: YearStats): Maybe {
+  if (found.length < 3) return null;
+  const shown = found.slice(0, 5);
+  const potatoes = found.filter(({correct}) => /kartoffel/i.test(correct)).length;
+  return {
+    id: "spelling", tone: "white", label: "Typos",
+    html: `${h2("Proofreading was not on the menu")}
+<div class="spellings typos">${shown.map(({word, correct, count: n}) =>
+      `<div><span class="word" style="font-size:min(${Math.min(9, 130 / word.length).toFixed(1)}cqi,7dvh);font-stretch:85%">${text(word)}</span><span class="n">${text(`for ${correct}${n > 1 ? `, ${count(n)} times` : ""}`)}</span></div>`).join("")}</div>
+${p(sentences(
+      `${capitalise(numberWord(found.length))} words went out with a letter too many or too few.`,
+      found.length > shown.length && `These ${numberWord(shown.length)} came up most.`,
+      potatoes > 1 && `${capitalise(numberWord(potatoes))} of them are about the Kartoffel, the potato.`))}`,
+  };
+}
+
+function tzatziki({tzatziki}: YearStats): Maybe {
   if (!tzatziki) return null;
   const max = tzatziki.spellings[0]![1];
   return {
     id: "spelling", tone: "white", label: "Tzatziki",
     html: `${h2("Nobody could agree how to spell tzatziki")}
-<div class="spellings">${tzatziki.spellings.map(([word, n]) => {
+<div class="spellings">${tzatziki.spellings.slice(0, 5).map(([word, n]) => {
       const size = n / max;
-      return `<div><span class="word" style="font-size:min(${(4 + 8.6 * size).toFixed(1)}cqi,${(4 + 11 * size).toFixed(1)}dvh);font-stretch:${60 + Math.round(65 * size)}%">${text(word)}</span><span class="n">${n === 1 ? "once" : `${count(n)} times`}</span></div>`;
+      return `<div><span class="word" style="font-size:min(${(5.5 + 7.1 * size).toFixed(1)}cqi,${(4.2 + 7.4 * size).toFixed(1)}dvh);font-stretch:${60 + Math.round(65 * size)}%">${text(word)}</span><span class="n">${n === 1 ? "once" : `${count(n)} times`}</span></div>`;
     }).join("")}</div>
 ${p(sentences(
       `${capitalise(numberWord(tzatziki.spellings.length))} spellings for one dip across the year’s menus.`,
@@ -371,7 +392,7 @@ function summary(stats: YearStats): Card {
     id: "summary", tone: "mustard", label: "Summary", columns: true,
     html: `<div>${h2(`Mensa Reheated ${stats.year}`)}
 <div class="actions"><button type="button" id="share" data-text="${esc(share)}">Copy as text</button><a class="button" href="../">All years</a></div>
-${note(`Unofficial. Built from the public AKAFÖ menus of ${longDate(stats.days[0]!)} to ${longDate(stats.days[stats.days.length - 1]!)}. Music: “Funked Up” by Joth.`)}</div>
+${note(`Unofficial. Built from the public AKAFÖ menus, ${shortDate(stats.days[0]!)} to ${shortDate(stats.days[stats.days.length - 1]!)}. Music by ${list(TRACKS.map((track) => track.artist))}.`)}</div>
 <dl>${facts.map(([label, value, detail]) => `<div><dt>${text(label)}</dt><dd>${text(value)}<small>${text(detail)}</small></dd></div>`).join("")}</dl>`,
   };
 }

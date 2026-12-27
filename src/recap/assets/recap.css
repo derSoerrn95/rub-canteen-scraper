@@ -46,11 +46,18 @@ button,.button{font:700 16px/1.2 Barlow,Arial,sans-serif;color:inherit;cursor:po
 #nav button{flex:none;white-space:nowrap}
 #nav button:active{background:#4b1a2f}
 #nav button:disabled{opacity:.4;cursor:default}
-#nav #music-toggle{padding:0;width:50px;display:grid;place-items:center}
-#music-toggle[aria-pressed=true] .slash{display:none}
-#music-toggle[aria-pressed=false] svg{opacity:.75}
+#nav #music-button{padding:0;width:50px;display:grid;place-items:center}
+#music-button:not(.off) .slash{display:none}
+#music-menu{position:fixed;inset:auto 0 calc(80px + var(--safe-b));margin:0 auto;width:min(300px,calc(100vw - 32px));padding:14px 16px 8px;border:2px solid #fff;border-radius:18px;background:var(--ink);color:#fff}
+@supports not selector(:popover-open){#music-menu{display:none}}
+#music-menu fieldset{margin:0;padding:0;border:0}
+#music-menu legend{padding:0 0 4px;font:900 17px/1.2 Anybody,"Arial Black",sans-serif}
+#music-menu label{display:flex;align-items:center;gap:12px;min-height:50px;border-top:1px solid #ffffff4d;cursor:pointer}
+#music-menu input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--mustard)}
+#music-menu b{display:block;line-height:1.2}
+#music-menu small{font-size:14px;line-height:1.3}
 #nav button:focus-visible{outline-color:var(--mustard)}
-@media(max-width:679px){:root{--foot:calc(72px + var(--safe-b))}#nav{bottom:calc(12px + var(--safe-b))}#nav{gap:8px}#nav button{height:46px;padding:0 16px}#nav #music-toggle{width:46px;min-width:46px}#track>section{padding-top:calc(50px + var(--safe-t))}}
+@media(max-width:679px){:root{--foot:calc(72px + var(--safe-b))}#nav{bottom:calc(12px + var(--safe-b))}#nav{gap:8px}#nav button{height:46px;padding:0 16px}#nav #music-button{width:46px;min-width:46px}#track>section{padding-top:calc(50px + var(--safe-t))}}
 .hint{display:none;font-weight:700}
 /* On touch screens the bars only show progress: they are too thin to hit, and the card itself reacts to taps. */
 @media(pointer:coarse){#progress button{pointer-events:none}.hint{display:block}}
@@ -132,6 +139,7 @@ button,.button{font:700 16px/1.2 Barlow,Arial,sans-serif;color:inherit;cursor:po
 .spellings div{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
 .spellings .word{line-height:1.02}
 .spellings .n{font:700 18px/1.2 Barlow,Arial,sans-serif}
+@media(max-width:599px){.typos .word,.typos .n{display:block;width:100%}}
 
 /* months */
 .months{display:grid;align-content:stretch;grid-template-rows:100%;grid-template-columns:repeat(var(--months),minmax(0,1fr));gap:clamp(3px,1cqi,12px);height:clamp(150px,36dvh,460px)}
@@ -203,7 +211,8 @@ button,.button{font:700 16px/1.2 Barlow,Arial,sans-serif;color:inherit;cursor:po
   #progress button{height:24px}
   h2{font-size:clamp(22px,8dvh,30px)}p{font-size:16px}.note{font-size:14px}
   #nav{inset:auto calc(10px + var(--safe-r)) calc(8px + var(--safe-b)) auto;gap:6px;opacity:.94}
-  #nav button{height:40px;min-width:44px;padding:0 12px;font-size:14px}#nav #music-toggle{width:44px}
+  #nav button{height:40px;min-width:44px;padding:0 12px;font-size:14px}#nav #music-button{width:44px}
+  #music-menu{inset:auto calc(10px + var(--safe-r)) calc(56px + var(--safe-b)) auto;margin:0}#music-menu label{min-height:44px}
   .once li:nth-child(n+6),#prices .moves:first-of-type li:nth-child(n+3),#prices .moves:last-of-type li:nth-child(n+2),#versus .moves li:nth-child(n+4){display:none}
   #track>section{padding-bottom:calc(56px + var(--safe-b))}
   .bands{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.bands p{font-size:15px}

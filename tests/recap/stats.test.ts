@@ -92,3 +92,10 @@ test("names split into dish and sides", () => {
   expect(splitName("Big Rösti Burger/ Körniger Senf Dip")).toEqual(["Big Rösti Burger", "Körniger Senf Dip"]);
   expect(splitName("Kottu Rotti")).toEqual(["Kottu Rotti", ""]);
 });
+
+test("typos are told apart from grammar, variants and other words", () => {
+  const common = ["Kartoffeln", "Zürcher Topf", "Bunter Salat", "Gebratene Nudeln", "Schnitzel", "Champignonsauce"];
+  const rare = ["Katoffeln", "Züricher Topf", "Butter Salat", "Gebratenen Nudeln", "Schnetzel", "Champignonsaucen"];
+  const entries = weekdays("2026-01-05", 6).flatMap((date, i) => [...common, ...(i ? [] : rare)].map((name) => entry(date, name)));
+  expect(computeYear(entries, 2026)!.typos).toEqual([{word: "Katoffeln", correct: "Kartoffeln", count: 1}]);
+});
