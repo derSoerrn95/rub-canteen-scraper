@@ -371,7 +371,7 @@ function summary(stats: YearStats): Card {
     id: "summary", tone: "mustard", label: "Summary", columns: true,
     html: `<div>${h2(`Mensa Reheated ${stats.year}`)}
 <div class="actions"><button type="button" id="share" data-text="${esc(share)}">Copy as text</button><a class="button" href="../">All years</a></div>
-${note(`Unofficial. Built from the public AKAFÖ menus of ${longDate(stats.days[0]!)} to ${longDate(stats.days[stats.days.length - 1]!)}.`)}</div>
+${note(`Unofficial. Built from the public AKAFÖ menus of ${longDate(stats.days[0]!)} to ${longDate(stats.days[stats.days.length - 1]!)}. Music: “Funked Up” by Joth.`)}</div>
 <dl>${facts.map(([label, value, detail]) => `<div><dt>${text(label)}</dt><dd>${text(value)}<small>${text(detail)}</small></dd></div>`).join("")}</dl>`,
   };
 }

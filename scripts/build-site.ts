@@ -29,7 +29,7 @@ const released = [...stats.values()].filter(({year}) => preview || isReleased(ye
 if (!released.length) throw new Error("No year has enough data for a recap.");
 
 const version = createHash("sha256")
-  .update(readFileSync(join(ASSETS, "recap.css"))).update(readFileSync(join(ASSETS, "recap.js")))
+  .update(readFileSync(join(ASSETS, "recap.css"))).update(readFileSync(join(ASSETS, "recap.js"))).update(readFileSync(join(ASSETS, "music/funked-up.m4a")))
   .digest("hex").slice(0, 10);
 const options = {url: SITE_URL, version};
 

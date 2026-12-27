@@ -68,6 +68,13 @@ test("no page mentions undefined values", () => {
   }
 });
 
+test("music is credited and never loads before Play", () => {
+  const html = renderYear(computeYear(recorded, 2026)!, null, options);
+  expect(html).toMatch(/<audio id="music" [^>]*preload="none"/);
+  expect(html).not.toContain("autoplay");
+  expect(plain(html)).toContain("“Funked Up” by Joth");
+});
+
 test("a recap opens on 1 December", () => {
   expect(isReleased(2027, "2027-11-30")).toBe(false);
   expect(isReleased(2027, "2027-12-01")).toBe(true);

@@ -70,3 +70,4 @@ python3 -m http.server -d site   # then open http://localhost:8000
 - `src/recap/stats.ts` computes the figures, `src/recap/cards.ts` turns them into cards.
 - Dishes are matched by name, so a new side dish or spelling counts as a new dish.
 - The fonts Anybody and Barlow are bundled under the SIL Open Font License.
+- Play starts ["Funked Up" by Joth](https://opengameart.org/content/funked-up) (CC0). Cards stay for three bars of it and change on the beat; to swap the track, adjust `BAR` in `recap.js` to its tempo.

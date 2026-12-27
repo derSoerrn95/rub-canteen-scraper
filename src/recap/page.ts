@@ -21,7 +21,7 @@ function head(title: string, description: string, address: string, base: string,
 <meta charset="utf-8">
 <title>${esc(title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="${TONES.tomato}">
 <meta property="og:type" content="website">
@@ -52,7 +52,8 @@ ${cards.map((card, i) => `<section id="${card.id}" class="${card.tone}" role="gr
 ${card.html}
 </div></section>`).join("\n")}
 </main>
-<div id="nav"><button type="button" id="back" disabled>Back</button><button type="button" id="play">Play</button><button type="button" id="next">Next</button></div>
+<div id="nav"><button type="button" id="back" disabled>Back</button><button type="button" id="play">Play</button><button type="button" id="next">Next</button><button type="button" id="music-toggle" aria-label="Music" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V5.5l11-2.3V15.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6" cy="18" r="3.2" fill="currentColor"/><circle cx="17" cy="15.8" r="3.2" fill="currentColor"/><path class="slash" d="M3 3l18 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+<audio id="music" src="../assets/music/funked-up.m4a?v=${options.version}" preload="none" loop></audio>
 <p class="vh" id="live" role="status"></p>
 </body>
 </html>
